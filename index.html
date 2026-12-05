@@ -1,0 +1,1869 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="محطة السلام" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="manifest" href="./manifest.json" />
+
+  <title>محطة السلام للمحروقات — النظام المحاسبي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-color: #f3f6fa;
+      --card-bg: #ffffff;
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --whatsapp: #e8f3ec;
+      --whatsapp-hover: #dcebe1;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --purple: #7c3aed;
+      --purple-bg: #f5f3ff;
+      --font-ui: 'Cairo', 'Tajawal', 'Noto Kufi Arabic', Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body, button, input, textarea, select {
+      font-family: var(--font-ui);
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+      font-size: 15px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: white;
+      padding: 14px 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .header-content {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-logo-badge {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .brand-logo-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-meta-line {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      margin-top: 3px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      line-height: 1.45;
+    }
+
+    .brand-contact {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-contact + .brand-contact {
+      border-inline-start: 1px solid rgba(203, 213, 225, 0.35);
+      padding-inline-start: 10px;
+    }
+
+    .brand-meta-line span[dir="ltr"] {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .header-title h1 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      line-height: 1.35;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+    .btn-secondary:hover { background: #e2e8f0; }
+
+    .container {
+      max-width: 1240px;
+      margin: 22px auto;
+      padding: 0 16px;
+    }
+
+    .tabs-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 900;
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    .tabs-bar-inner {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .tab-btn {
+      position: relative;
+      min-height: 48px;
+      padding: 7px 4px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      transition: all 0.2s;
+      min-width: 0;
+    }
+
+    .tab-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 25%;
+      width: 50%;
+      height: 3px;
+      border-radius: 0 0 3px 3px;
+      background: transparent;
+    }
+
+    .tab-btn svg {
+      width: 20px;
+      height: 20px;
+      flex: 0 0 auto;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .tab-btn .tab-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+      font-size: 0.7rem;
+    }
+
+    .tab-btn .badge-curr {
+      position: absolute;
+      top: 2px;
+      inset-inline-end: 2px;
+      padding: 1px 5px;
+      font-size: 0.62rem;
+    }
+
+    .tab-btn .badge-curr[hidden] {
+      display: none;
+    }
+
+    .tab-btn.active {
+      background: #eff6ff;
+      color: var(--primary);
+      border-color: transparent;
+      box-shadow: none;
+    }
+
+    .tab-btn.active::before {
+      background: var(--primary);
+    }
+
+    .tab-btn.active .badge-curr {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    @media (min-width: 768px) {
+      .tab-btn {
+        flex-direction: row;
+        font-size: 0.92rem;
+        padding: 10px 12px;
+        gap: 8px;
+      }
+      .tab-btn .tab-label {
+        font-size: inherit;
+      }
+      .tab-btn .badge-curr {
+        position: static;
+        padding: 2px 9px;
+        font-size: 0.74rem;
+      }
+    }
+
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .stat-card {
+      position: relative;
+      min-width: 0;
+      overflow: hidden;
+      background: var(--card-bg);
+      padding: 18px 20px;
+      border-radius: 14px;
+      border: 1px solid #e8edf5;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.045);
+    }
+
+    .stat-card::before {
+      content: "";
+      position: absolute;
+      inset-block: 18px;
+      inset-inline-start: 0;
+      width: 4px;
+      border-radius: 0 4px 4px 0;
+      background: var(--primary-light);
+    }
+
+    .stat-card .label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .stat-card .value {
+      font-size: clamp(1.15rem, 4vw, 1.5rem);
+      font-weight: 800;
+      line-height: 1.35;
+      margin-top: 8px;
+      direction: ltr;
+      text-align: right;
+      overflow-wrap: anywhere;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .val-usd { color: #059669; }
+    .val-syp { color: #1e40af; }
+    .val-try { color: #7c3aed; }
+    .val-count { color: #334155; }
+
+    .controls-bar {
+      background: var(--card-bg);
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .search-box input:focus {
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .customer-card, .cashbox-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.045);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .customer-card:hover, .cashbox-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(15, 23, 42, 0.08);
+      border-color: #cbd5e1;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .cust-name, .box-name {
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: #0f172a;
+      line-height: 1.4;
+    }
+
+    .box-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+      font-weight: 600;
+    }
+
+    .balances-box {
+      background: #f8fafc;
+      border: 1px solid #eef2f7;
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .balances-empty {
+      padding: 8px 0;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .balance-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      padding: 8px 0;
+    }
+
+    .balance-row + .balance-row {
+      border-top: 1px solid #e8edf5;
+    }
+
+    .balance-label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #475569;
+      min-width: 0;
+    }
+
+    .amount-val {
+      font-weight: 800;
+      font-size: clamp(0.9rem, 3.5vw, 1.05rem);
+      direction: ltr;
+      text-align: left;
+      max-width: 65%;
+      overflow-wrap: anywhere;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .amount-debt { color: var(--danger); }
+    .amount-zero { color: #94a3b8; font-weight: 600; }
+    .amount-credit { color: var(--success); }
+    .customer-card .amount-debt { color: #b45353; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-unpaid { background: var(--danger-bg); color: var(--danger); }
+    .customer-card .badge-unpaid { background: #fff3f1; color: #b45353; }
+    .badge-paid { background: var(--success-bg); color: var(--success); }
+    .badge-credit { background: var(--warning-bg); color: var(--warning); }
+    .badge-curr { background: #eff6ff; color: #1d4ed8; }
+    .badge-usd { background: var(--success-bg); color: var(--success); }
+    .badge-syp { background: #eff6ff; color: #1d4ed8; }
+    .badge-try { background: var(--purple-bg); color: var(--purple); }
+
+    .card-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sync-date {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .actions-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-wa {
+      flex: 1;
+      background: var(--whatsapp);
+      color: #285b3b;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid #c9ddcf;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-wa:hover {
+      background: var(--whatsapp-hover);
+      border-color: #b7d1bf;
+    }
+    .btn-wa svg {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 auto;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--card-bg);
+      border: 1px dashed #cbd5e1;
+      border-radius: 16px;
+      padding: 32px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      line-height: 1.7;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .empty-state-icon {
+      width: 44px;
+      height: 44px;
+      margin-bottom: 4px;
+      border-radius: 14px;
+      background: #eff6ff;
+      color: var(--primary-light);
+      display: grid;
+      place-items: center;
+      font-size: 1.6rem;
+      line-height: 1;
+    }
+
+    .empty-state-title {
+      color: var(--text-main);
+      font-weight: 800;
+    }
+
+    .empty-state-description {
+      max-width: 32rem;
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding-inline: 12px;
+      }
+
+      header {
+        padding: 14px 12px;
+      }
+
+      .header-content {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+
+      .brand-lockup {
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .brand-logo-badge {
+        width: 42px;
+        height: 42px;
+        min-width: 42px;
+        border-radius: 11px;
+      }
+
+      .header-title {
+        min-width: 0;
+        flex: 1;
+      }
+
+      .header-title h1 {
+        font-size: 1.05rem;
+      }
+
+      .brand-meta-line {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px 8px;
+        font-size: 0.68rem;
+      }
+
+      .brand-contact {
+        min-width: 0;
+        flex-wrap: wrap;
+        gap: 0 5px;
+      }
+
+      .brand-contact + .brand-contact {
+        border-inline-start: 0;
+        padding-inline-start: 0;
+      }
+
+      .brand-contact span[dir="ltr"] {
+        white-space: nowrap;
+      }
+
+      .header-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        width: 100%;
+      }
+
+      .logout-btn, .refresh-btn {
+        width: 100%;
+        min-height: 44px;
+        padding: 8px 10px;
+        font-size: 0.78rem;
+      }
+
+      .controls-bar {
+        padding: 12px;
+        gap: 10px;
+      }
+
+      .search-box {
+        min-width: 0;
+        width: 100%;
+      }
+
+      .filter-group {
+        width: 100%;
+        gap: 6px;
+      }
+
+      .filter-btn {
+        min-height: 40px;
+        padding: 7px 10px;
+        font-size: 0.78rem;
+      }
+
+      .cards-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+      }
+
+      .customer-card, .cashbox-card {
+        min-width: 0;
+        padding: 15px;
+      }
+
+      .card-top > :first-child {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+
+      .card-top .badge {
+        max-width: 45%;
+        white-space: normal;
+        text-align: center;
+      }
+
+      .cust-name, .box-name {
+        overflow-wrap: anywhere;
+      }
+
+      .balance-row {
+        align-items: flex-start;
+      }
+
+      .balance-label {
+        overflow-wrap: anywhere;
+      }
+
+      .amount-val {
+        max-width: 62%;
+        font-size: 0.9rem;
+      }
+
+      .actions-row .btn-wa {
+        min-height: 44px;
+      }
+
+      .modal-footer > .btn {
+        flex: 1 1 100%;
+        min-height: 44px;
+      }
+
+      .empty-state {
+        padding: 26px 16px;
+      }
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: white;
+      width: 100%;
+      max-width: 620px;
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal h3 {
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+      color: #0f172a;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: #334155;
+    }
+
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    .form-group textarea {
+      min-height: 130px;
+      line-height: 1.6;
+      font-size: 0.9rem;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+      left: 20px;
+      background: #0f172a;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 10px 15px rgba(0,0,0,0.2);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s;
+      z-index: 2000;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* شاشة قفل الدخول */
+    .login-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .login-overlay.hidden {
+      display: none;
+    }
+    .login-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 400px;
+      border-radius: 18px;
+      padding: 28px 24px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+    .login-logo {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 14px;
+      border-radius: 16px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .login-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .login-card h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+    .login-card p {
+      font-size: 0.88rem;
+      color: #64748b;
+      margin-bottom: 20px;
+    }
+    .pin-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 3px;
+      outline: none;
+      margin-bottom: 12px;
+      direction: ltr;
+    }
+    .pin-input:focus {
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+    }
+    .login-error {
+      color: var(--danger);
+      font-size: 0.85rem;
+      font-weight: 700;
+      min-height: 20px;
+      margin-bottom: 10px;
+    }
+    .btn-login-submit {
+      width: 100%;
+      padding: 12px;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-login-submit:hover {
+      background: #172554;
+    }
+    .btn-login-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+    .logout-btn, .refresh-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      min-height: 40px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .refresh-btn svg {
+      width: 14px;
+      height: 14px;
+      flex: 0 0 auto;
+    }
+    .logout-btn:hover, .refresh-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+    .logout-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+    }
+    .logout-btn svg {
+      width: 14px;
+      height: 14px;
+      flex: 0 0 auto;
+    }
+  </style>
+</head>
+<body>
+
+<div class="login-overlay" id="loginOverlay">
+  <div class="login-card">
+    <div class="login-logo">
+      <img src="./icon-192.png" alt="شعار محطة السلام للمحروقات" />
+    </div>
+    <h2>محطة السلام للمحروقات</h2>
+    <p>يرجى إدخال رمز المرور للدخول إلى النظام</p>
+    <form onsubmit="handleLogin(event)">
+      <input type="password" id="pinInput" class="pin-input" placeholder="••••••" autocomplete="current-password" required />
+      <div class="login-error" id="loginError"></div>
+      <button type="submit" id="loginSubmitBtn" class="btn-login-submit">🔐 تسجيل الدخول</button>
+    </form>
+  </div>
+</div>
+
+<header>
+  <div class="header-content">
+    <div class="brand-lockup">
+      <div class="brand-logo-badge" title="محطة السلام للمحروقات">
+        <img src="./icon-192.png" alt="شعار محطة السلام للمحروقات" />
+      </div>
+      <div class="header-title">
+        <h1>محطة السلام للمحروقات</h1>
+        <p class="brand-meta-line">
+          <span class="brand-contact"><span>الإدارة: خالد أبو محمد</span><span dir="ltr">+90537244435</span></span>
+          <span class="brand-contact"><span>أحمد أبو إسماعيل</span><span dir="ltr">+905527553390</span></span>
+        </p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="refresh-btn" onclick="syncFromWebApp(true)"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5"></path><path d="M4.9 9a7.5 7.5 0 0 1 12.4-2L20 12M4 17v-5h5"></path><path d="M19.1 15a7.5 7.5 0 0 1-12.4 2L4 12"></path></svg>تحديث</button>
+      <button class="logout-btn" onclick="logoutApp()"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"></path></svg>قفل التطبيق</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- 1. تبويب الزبائن -->
+  <div class="tab-panel active" id="customersPanel">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="label">إجمالي الديون المستحقة (دولار)</div>
+        <div class="value val-usd" id="totalUsd">$0.00</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">إجمالي الديون المستحقة (سوري)</div>
+        <div class="value val-syp" id="totalSyp">0 ل.س</div>
+      </div>
+    </div>
+
+    <div class="controls-bar">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="🔍 ابحث باسم الزبون..." oninput="renderCards()" />
+      </div>
+      <div class="filter-group">
+        <button class="filter-btn active" data-filter="all" onclick="setFilter('all', this)">الكل</button>
+        <button class="filter-btn" data-filter="debt" onclick="setFilter('debt', this)">عليهم رصيد مستحق</button>
+        <button class="filter-btn" data-filter="dual" onclick="setFilter('dual', this)">حساب مشترك (دولار + سوري)</button>
+        <button class="filter-btn" data-filter="paid" onclick="setFilter('paid', this)">مسدد بالكامل</button>
+      </div>
+    </div>
+
+    <div class="cards-grid" id="customersCardsGrid"></div>
+  </div>
+
+  <!-- 2. تبويب الصناديق -->
+  <div class="tab-panel" id="boxesPanel">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="label">إجمالي الصناديق (دولار)</div>
+        <div class="value val-usd" id="boxesTotalUsd">$0.00</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">إجمالي الصناديق (سوري)</div>
+        <div class="value val-syp" id="boxesTotalSyp">0 ل.س</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">إجمالي الصناديق (تركي)</div>
+        <div class="value val-try" id="boxesTotalTry">0 ل.ت</div>
+      </div>
+    </div>
+
+    <div class="controls-bar">
+      <div class="filter-group">
+        <button class="filter-btn active" data-boxfilter="all" onclick="setBoxFilter('all', this)">الكل</button>
+        <button class="filter-btn" data-boxfilter="USD" onclick="setBoxFilter('USD', this)">دولار ($)</button>
+        <button class="filter-btn" data-boxfilter="SYP" onclick="setBoxFilter('SYP', this)">سوري (ل.س)</button>
+        <button class="filter-btn" data-boxfilter="TRY" onclick="setBoxFilter('TRY', this)">تركي (ل.ت)</button>
+      </div>
+    </div>
+
+    <div class="cards-grid" id="cashboxesCardsGrid"></div>
+  </div>
+
+  <!-- 3. تبويب الديون -->
+  <div class="tab-panel" id="debtsPanel">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="label">صافي الديون (دولار)</div>
+        <div class="value val-usd" id="debtsTotalUsd">$0.00</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">صافي الديون (سوري)</div>
+        <div class="value val-syp" id="debtsTotalSyp">0 ل.س</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">صافي الديون (تركي)</div>
+        <div class="value val-try" id="debtsTotalTry">0 ل.ت</div>
+      </div>
+    </div>
+
+    <div class="controls-bar">
+      <div class="search-box">
+        <input type="text" id="debtSearchInput" placeholder="🔍 ابحث باسم صاحب الدين..." oninput="renderDebts()" />
+      </div>
+      <div class="filter-group">
+        <button class="filter-btn active" data-debtfilter="all" onclick="setDebtFilter('all', this)">الكل</button>
+        <button class="filter-btn" data-debtfilter="nonzero" onclick="setDebtFilter('nonzero', this)">أرصدة غير صفرية</button>
+      </div>
+    </div>
+
+    <div class="cards-grid" id="debtsCardsGrid"></div>
+  </div>
+
+  <!-- 4. تبويب المخزون -->
+  <div class="tab-panel" id="inventoryPanel">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="label">إجمالي تكلفة المخزون</div>
+        <div class="value val-syp" id="invTotalCost">0 ل.س</div>
+      </div>
+    </div>
+
+    <div class="cards-grid" id="inventoryCardsGrid"></div>
+  </div>
+
+  <!-- 5. تبويب الموردون -->
+  <div class="tab-panel" id="suppliersPanel">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="label">صافي أرصدة الموردين</div>
+        <div class="value val-syp" id="supTotalSyp">0 ل.س</div>
+      </div>
+    </div>
+
+    <div class="cards-grid" id="suppliersCardsGrid"></div>
+  </div>
+
+</div>
+
+<div class="modal-backdrop" id="waModal">
+  <div class="modal">
+    <h3>📲 إرسال رسالة مطابقة عبر واتساب</h3>
+    <div class="form-group">
+      <label>الزبون: <span id="waCustName" style="color:var(--primary);"></span></label>
+    </div>
+    <div class="form-group">
+      <label>رقم الواتساب (اختياري، مع الرمز الدولي مثل 9639...):</label>
+      <input type="text" id="waPhoneInput" placeholder="مثال: 963912345678" dir="ltr" />
+    </div>
+    <div class="form-group">
+      <label>نص رسالة المطابقة (يمكنك تعديله قبل الإرسال):</label>
+      <textarea id="waMessageText"></textarea>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('waModal')">إلغاء</button>
+      <button class="btn btn-secondary" onclick="copyMessage()">📋 نسخ النص</button>
+      <button class="btn btn-wa" onclick="confirmSendWhatsApp()">إرسال وتأكيد المطابقة ✅</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const DEFAULT_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxAFqHsRtnLaor6p0h7seqXTc0DHU1VxjNFxkSwLFvj07JibhBkDk5R6HH0AQkf-emQ/exec';
+
+  let webAppUrl =
+    DEFAULT_WEB_APP_URL ||
+    localStorage.getItem('kaziya_webapp_url_v13') ||
+    '';
+
+  let sessionPin = localStorage.getItem('kaziya_session_pin') || '';
+  let customers = JSON.parse(localStorage.getItem('kaziya_cards_v13') || '[]');
+  let cashboxes = JSON.parse(localStorage.getItem('kaziya_boxes_v13') || '[]');
+  let debts = JSON.parse(localStorage.getItem('kaziya_debts_v13') || '[]');
+  let inventory = JSON.parse(localStorage.getItem('kaziya_inv_v13') || '[]');
+  let suppliers = JSON.parse(localStorage.getItem('kaziya_sup_v13') || '[]');
+
+  let currentFilter = 'all';
+  let currentBoxFilter = 'all';
+  let currentDebtFilter = 'all';
+  let activeWaCustomerIndex = null;
+
+  if (sessionPin) {
+    document.getElementById('loginOverlay').classList.add('hidden');
+  }
+
+  async function handleLogin(e) {
+    if (e) e.preventDefault();
+    const pinVal = document.getElementById('pinInput').value.trim();
+    const errEl = document.getElementById('loginError');
+    const btn = document.getElementById('loginSubmitBtn');
+
+    if (!pinVal) {
+      errEl.textContent = 'يرجى إدخال رمز المرور';
+      return;
+    }
+
+    const url = (DEFAULT_WEB_APP_URL || webAppUrl || '').trim();
+    if (!url) {
+      errEl.textContent = '⚠️ لم يتم ضبط رابط Web App داخل الكود بعد';
+      return;
+    }
+
+    errEl.textContent = '';
+    btn.disabled = true;
+    btn.textContent = '⏳ جاري التحقق...';
+
+    try {
+      const sep = url.indexOf('?') === -1 ? '?' : '&';
+      const verifyUrl = `${url}${sep}pin=${encodeURIComponent(pinVal)}&_t=${Date.now()}`;
+      const res = await fetch(verifyUrl, { cache: 'no-store' });
+      const data = await res.json();
+
+      if (data && data.ok) {
+        sessionPin = pinVal;
+        localStorage.setItem('kaziya_session_pin', pinVal);
+        document.getElementById('loginOverlay').classList.add('hidden');
+        document.getElementById('pinInput').value = '';
+        mergeSheetPayload(data);
+        showToast('✅ تم تسجيل الدخول بنجاح');
+      } else {
+        errEl.textContent = (data && data.error) ? data.error : '❌ رمز المرور غير صحيح';
+      }
+    } catch (err) {
+      errEl.textContent = '⚠️ تعذّر الاتصال بالخادم للتحقق من الرمز';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '🔐 تسجيل الدخول';
+    }
+  }
+
+  function logoutApp() {
+    sessionPin = '';
+    localStorage.removeItem('kaziya_session_pin');
+    customers = [];
+    cashboxes = [];
+    debts = [];
+    inventory = [];
+    suppliers = [];
+    localStorage.removeItem('kaziya_cards_v13');
+    localStorage.removeItem('kaziya_boxes_v13');
+    localStorage.removeItem('kaziya_debts_v13');
+    localStorage.removeItem('kaziya_inv_v13');
+    localStorage.removeItem('kaziya_sup_v13');
+    renderAll();
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+
+    document.getElementById('loginError').textContent = '';
+    document.getElementById('loginOverlay').classList.remove('hidden');
+    document.getElementById('pinInput').focus();
+  }
+
+  function saveToStorage() {
+    localStorage.setItem('kaziya_cards_v13', JSON.stringify(customers));
+    localStorage.setItem('kaziya_boxes_v13', JSON.stringify(cashboxes));
+    localStorage.setItem('kaziya_debts_v13', JSON.stringify(debts));
+    localStorage.setItem('kaziya_inv_v13', JSON.stringify(inventory));
+    localStorage.setItem('kaziya_sup_v13', JSON.stringify(suppliers));
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3200);
+  }
+
+  function showEmptyState(grid, title, description, icon = '◫') {
+    const state = document.createElement('div');
+    state.className = 'empty-state';
+
+    const iconElement = document.createElement('span');
+    iconElement.className = 'empty-state-icon';
+    iconElement.setAttribute('aria-hidden', 'true');
+    iconElement.textContent = icon;
+
+    const titleElement = document.createElement('strong');
+    titleElement.className = 'empty-state-title';
+    titleElement.textContent = title;
+
+    const descriptionElement = document.createElement('span');
+    descriptionElement.className = 'empty-state-description';
+    descriptionElement.textContent = description;
+
+    state.append(iconElement, titleElement, descriptionElement);
+    grid.appendChild(state);
+  }
+
+  function setTabBadgeCount(id, count) {
+    const badge = document.getElementById(id);
+    badge.textContent = count;
+    badge.hidden = count === 0;
+  }
+
+  function switchTab(tabName) {
+    const map = {
+      customers: ['tabCustomersBtn', 'customersPanel'],
+      boxes: ['tabBoxesBtn', 'boxesPanel'],
+      debts: ['tabDebtsBtn', 'debtsPanel'],
+      inventory: ['tabInventoryBtn', 'inventoryPanel'],
+      suppliers: ['tabSuppliersBtn', 'suppliersPanel']
+    };
+    Object.keys(map).forEach(key => {
+      const active = key === tabName;
+      document.getElementById(map[key][0]).classList.toggle('active', active);
+      document.getElementById(map[key][1]).classList.toggle('active', active);
+    });
+  }
+
+  function mergeSheetPayload(data) {
+    if (Array.isArray(data.customers)) {
+      customers = data.customers.map(c => ({
+        name: c.name,
+        usd: parseFloat(c.usd) || 0,
+        syp: parseFloat(c.syp) || 0,
+        last_sync: c.last_sync || ''
+      }));
+    }
+    if (Array.isArray(data.cashboxes)) {
+      cashboxes = data.cashboxes.map(b => ({
+        name: b.name,
+        group: b.group || '',
+        balance: parseFloat(b.balance) || 0,
+        currency: b.currency || 'OTHER',
+        currency_label: b.currency_label || ''
+      }));
+    }
+    if (Array.isArray(data.debts)) {
+      debts = data.debts.map(d => ({
+        name: d.name,
+        usd: parseFloat(d.usd) || 0,
+        syp: parseFloat(d.syp) || 0,
+        try_bal: parseFloat(d.try_bal) || 0
+      }));
+    }
+    if (Array.isArray(data.inventory)) {
+      inventory = data.inventory.map(item => ({
+        name: item.name,
+        qty: parseFloat(item.qty) || 0,
+        avg_cost: parseFloat(item.avg_cost) || 0,
+        total_cost: parseFloat(item.total_cost) || 0
+      }));
+    }
+    if (Array.isArray(data.suppliers)) {
+      suppliers = data.suppliers.map(s => ({
+        name: s.name,
+        balance: parseFloat(s.balance) || 0,
+        status: s.status || ''
+      }));
+    }
+
+    saveToStorage();
+    renderAll();
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+
+  }
+
+  async function syncFromWebApp(showNotification = false) {
+    const url = (DEFAULT_WEB_APP_URL || webAppUrl || '').trim();
+    if (!url || !sessionPin) return;
+
+    try {
+      const sep = url.indexOf('?') === -1 ? '?' : '&';
+      const cacheBuster = `${url}${sep}pin=${encodeURIComponent(sessionPin)}&_t=${Date.now()}`;
+      const res = await fetch(cacheBuster, { cache: 'no-store' });
+      const data = await res.json();
+      if (data && data.ok) {
+        document.getElementById('loginOverlay').classList.add('hidden');
+        mergeSheetPayload(data);
+        if (showNotification) {
+          showToast('✅ تم تحديث جميع البيانات بنجاح');
+        }
+      } else if (data && data.ok === false) {
+        logoutApp();
+      }
+    } catch (err) {
+      if (showNotification) {
+        showToast('⚠️ فشل تحديث البيانات، تحقق من الاتصال');
+      }
+    }
+  }
+
+  async function pushSyncDateToSheet(customerName, syncDate) {
+    const url = (DEFAULT_WEB_APP_URL || webAppUrl || '').trim();
+    if (!url || !sessionPin) return;
+    try {
+      await fetch(url, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pin: sessionPin, name: customerName, last_sync: syncDate })
+      });
+    } catch (_) {}
+  }
+
+  function formatUSD(val) {
+    if (val === 0) return '$0.00';
+    return (val < 0 ? '-$' : '$') + Math.abs(val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function formatSYP(val) {
+    if (val === 0) return '0 ل.س';
+    return val.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + ' ل.س';
+  }
+
+  function formatTRY(val) {
+    if (val === 0) return '0 ل.ت';
+    return val.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + ' ل.ت';
+  }
+
+  function formatBoxBalance(val, currency) {
+    if (currency === 'USD') return formatUSD(val);
+    if (currency === 'SYP') return formatSYP(val);
+    if (currency === 'TRY') return formatTRY(val);
+    return val.toLocaleString('en-US');
+  }
+
+  function setFilter(filter, btn) {
+    currentFilter = filter;
+    document.querySelectorAll('[data-filter]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderCards();
+  }
+
+  function setBoxFilter(filter, btn) {
+    currentBoxFilter = filter;
+    document.querySelectorAll('[data-boxfilter]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderCashboxes();
+  }
+
+  function setDebtFilter(filter, btn) {
+    currentDebtFilter = filter;
+    document.querySelectorAll('[data-debtfilter]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderDebts();
+  }
+
+  function updateStats() {
+    let totalUsd = 0;
+    let totalSyp = 0;
+    let debtorsCount = 0;
+
+    customers.forEach(c => {
+      if (c.usd > 0) totalUsd += c.usd;
+      if (c.syp > 0) totalSyp += c.syp;
+      if (c.usd > 0 || c.syp > 0) debtorsCount++;
+    });
+
+    document.getElementById('totalUsd').textContent = formatUSD(totalUsd);
+    document.getElementById('totalSyp').textContent = formatSYP(totalSyp);
+    if (document.getElementById('totalCount')) document.getElementById('totalCount').textContent = `${customers.length} زبون / ${debtorsCount} عليهم ذمم`;
+    setTabBadgeCount('tabCustBadge', customers.length);
+  }
+
+  function updateBoxesStats() {
+    let usdSum = 0;
+    let sypSum = 0;
+    let trySum = 0;
+
+    cashboxes.forEach(b => {
+      if (b.currency === 'USD') usdSum += b.balance;
+      else if (b.currency === 'SYP') sypSum += b.balance;
+      else if (b.currency === 'TRY') trySum += b.balance;
+    });
+
+    document.getElementById('boxesTotalUsd').textContent = formatUSD(usdSum);
+    document.getElementById('boxesTotalSyp').textContent = formatSYP(sypSum);
+    document.getElementById('boxesTotalTry').textContent = formatTRY(trySum);
+    if (document.getElementById('boxesTotalCount')) document.getElementById('boxesTotalCount').textContent = `${cashboxes.length} صناديق`;
+    setTabBadgeCount('tabBoxesBadge', cashboxes.length);
+  }
+
+  function renderCards() {
+    const query = document.getElementById('searchInput').value.trim().toLowerCase();
+    const grid = document.getElementById('customersCardsGrid');
+    grid.innerHTML = '';
+
+    let visibleCount = 0;
+
+    customers.forEach((c, index) => {
+      const matchesSearch = c.name.toLowerCase().includes(query);
+      if (!matchesSearch) return;
+
+      const hasDebt = c.usd > 0 || c.syp > 0;
+      const isDual = (c.usd !== 0 && c.syp !== 0);
+      const isPaid = (c.usd === 0 && c.syp === 0);
+
+      if (currentFilter === 'debt' && !hasDebt) return;
+      if (currentFilter === 'dual' && !isDual) return;
+      if (currentFilter === 'paid' && !isPaid) return;
+
+      visibleCount++;
+
+      let statusHtml = '';
+      if (c.usd < 0 || c.syp < 0) {
+        statusHtml = '<span class="badge badge-credit">دفعة زائدة</span>';
+      } else if (hasDebt) {
+        statusHtml = '<span class="badge badge-unpaid">غير مدفوعة</span>';
+      } else {
+        statusHtml = '<span class="badge badge-paid">مسدد بالكامل</span>';
+      }
+
+      const usdClass = c.usd > 0 ? 'amount-debt' : (c.usd < 0 ? 'amount-credit' : 'amount-zero');
+      const sypClass = c.syp > 0 ? 'amount-debt' : (c.syp < 0 ? 'amount-credit' : 'amount-zero');
+      const balanceRows = [
+        c.usd !== 0 ? `<div class="balance-row"><span class="balance-label">💵 الرصيد بالدولار</span><span class="amount-val ${usdClass}">${formatUSD(c.usd)}</span></div>` : '',
+        c.syp !== 0 ? `<div class="balance-row"><span class="balance-label">🇸🇾 الرصيد بالسوري</span><span class="amount-val ${sypClass}">${formatSYP(c.syp)}</span></div>` : ''
+      ].filter(Boolean).join('');
+      const balancesHtml = balanceRows
+        ? `<div class="balances-box">${balanceRows}</div>`
+        : '<div class="balances-box balances-empty">لا توجد أرصدة مستحقة</div>';
+
+      const card = document.createElement('div');
+      card.className = 'customer-card';
+      card.innerHTML = `
+        <div class="card-top">
+          <div>
+            <div class="cust-name">${c.name}</div>
+          </div>
+          ${statusHtml}
+        </div>
+
+        ${balancesHtml}
+
+        <div class="card-footer">
+          <div class="sync-date">
+            <span>آخر مطابقة:</span>
+            <strong>${c.last_sync ? `📅 ${c.last_sync}` : '—'}</strong>
+          </div>
+          <div class="actions-row">
+            <button class="btn-wa" onclick="openWaModal(${index})"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.7A8.5 8.5 0 1 1 20.5 11.5Z"></path><path d="M8.2 7.8c.3-.5.6-.5.9-.5h.5c.2 0 .4.1.5.4l.8 1.8c.1.2.1.4 0 .6l-.6.7c-.2.2-.2.4-.1.6.5 1 1.3 1.8 2.3 2.3.2.1.4.1.6-.1l.7-.6c.2-.2.4-.2.6-.1l1.8.8c.3.1.4.3.4.5v.5c0 .3 0 .6-.5.9-.5.3-1.3.5-2.2.3-1.2-.3-2.7-1.1-4-2.4s-2.1-2.8-2.4-4c-.2-.9 0-1.7.3-2.2Z"></path></svg>إرسال كشف الحساب</button>
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+
+    if (visibleCount === 0) {
+      if (!customers.length) {
+        showEmptyState(grid, 'لا توجد حسابات زبائن بعد', 'ستظهر حسابات الزبائن هنا عند توفرها.');
+      } else {
+        showEmptyState(grid, 'لا توجد نتائج مطابقة', 'جرّب تغيير عبارة البحث أو اختيار فلتر آخر.', '⌕');
+      }
+    }
+
+    updateStats();
+  }
+
+  function renderCashboxes() {
+    const grid = document.getElementById('cashboxesCardsGrid');
+    grid.innerHTML = '';
+
+    let visibleCount = 0;
+
+    cashboxes.forEach((b) => {
+      if (currentBoxFilter !== 'all' && b.currency !== currentBoxFilter) return;
+
+      visibleCount++;
+
+      const formattedBal = formatBoxBalance(b.balance, b.currency);
+      let valClass = 'amount-zero';
+      let badgeClass = 'badge-curr';
+      let badgeText = '💼 صندوق';
+
+      if (b.currency === 'USD') {
+        valClass = b.balance < 0 ? 'amount-debt' : 'val-usd';
+        badgeClass = 'badge-usd';
+        badgeText = '💵 دولار ($)';
+      } else if (b.currency === 'SYP') {
+        valClass = b.balance < 0 ? 'amount-debt' : 'val-syp';
+        badgeClass = 'badge-syp';
+        badgeText = '🇸🇾 سوري (ل.س)';
+      } else if (b.currency === 'TRY') {
+        valClass = b.balance < 0 ? 'amount-debt' : 'val-try';
+        badgeClass = 'badge-try';
+        badgeText = '🇹🇷 تركي (ل.ت)';
+      }
+
+      const card = document.createElement('div');
+      card.className = 'cashbox-card';
+      card.innerHTML = `
+        <div class="card-top">
+          <div>
+            <div class="box-name">${b.name}</div>
+            ${b.group ? `<div class="box-sub">الحساب: ${b.group}</div>` : ''}
+          </div>
+          <span class="badge ${badgeClass}">${badgeText}</span>
+        </div>
+
+        <div class="balances-box">
+          <div class="balance-row">
+            <span class="balance-label">الرصيد الحالي</span>
+            <span class="amount-val ${valClass}">${formattedBal}</span>
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+
+    if (visibleCount === 0) {
+      if (!cashboxes.length) {
+        showEmptyState(grid, 'لا توجد صناديق بعد', 'ستظهر الصناديق هنا عند توفرها.');
+      } else {
+        showEmptyState(grid, 'لا توجد صناديق بهذا النوع', 'اختر عملة أخرى أو اعرض كل الصناديق.', '⌕');
+      }
+    }
+
+    updateBoxesStats();
+  }
+
+  function renderDebts() {
+    const q = (document.getElementById('debtSearchInput')?.value || '').trim().toLowerCase();
+    const grid = document.getElementById('debtsCardsGrid');
+    grid.innerHTML = '';
+
+    let sumUsd = 0, sumSyp = 0, sumTry = 0;
+    debts.forEach(d => {
+      sumUsd += d.usd;
+      sumSyp += d.syp;
+      sumTry += d.try_bal;
+    });
+
+    document.getElementById('debtsTotalUsd').textContent = formatUSD(sumUsd);
+    document.getElementById('debtsTotalSyp').textContent = formatSYP(sumSyp);
+    document.getElementById('debtsTotalTry').textContent = formatTRY(sumTry);
+    if (document.getElementById('debtsTotalCount')) document.getElementById('debtsTotalCount').textContent = `${debts.length} حساب`;
+    setTabBadgeCount('tabDebtsBadge', debts.length);
+
+    const filtered = debts.filter(d => {
+      if (!d.name.toLowerCase().includes(q)) return false;
+      if (currentDebtFilter === 'nonzero' && d.usd === 0 && d.syp === 0 && d.try_bal === 0) return false;
+      return true;
+    });
+
+    if (!filtered.length) {
+      if (!debts.length) {
+        showEmptyState(grid, 'لا توجد سجلات ديون بعد', 'ستظهر الحسابات المدينة هنا عند توفرها.');
+      } else {
+        showEmptyState(grid, 'لا توجد نتائج مطابقة', 'جرّب تغيير عبارة البحث أو عرض جميع الأرصدة.', '⌕');
+      }
+      return;
+    }
+
+    filtered.forEach(d => {
+      const card = document.createElement('div');
+      card.className = 'customer-card';
+      card.innerHTML = `
+        <div class="card-top">
+          <div class="cust-name">${d.name}</div>
+          <span class="badge badge-curr">حساب دين</span>
+        </div>
+        <div class="balances-box">
+          <div class="balance-row">
+            <span class="balance-label">💵 دولار</span>
+            <span class="amount-val ${d.usd > 0 ? 'amount-debt' : (d.usd < 0 ? 'amount-credit' : 'amount-zero')}">${formatUSD(d.usd)}</span>
+          </div>
+          <div class="balance-row">
+            <span class="balance-label">🇸🇾 سوري</span>
+            <span class="amount-val ${d.syp > 0 ? 'amount-debt' : (d.syp < 0 ? 'amount-credit' : 'amount-zero')}">${formatSYP(d.syp)}</span>
+          </div>
+          <div class="balance-row">
+            <span class="balance-label">🇹🇷 تركي</span>
+            <span class="amount-val ${d.try_bal > 0 ? 'amount-debt' : (d.try_bal < 0 ? 'amount-credit' : 'amount-zero')}">${formatTRY(d.try_bal)}</span>
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  function renderInventory() {
+    const grid = document.getElementById('inventoryCardsGrid');
+    grid.innerHTML = '';
+
+    let totalCost = 0;
+    inventory.forEach(item => totalCost += item.total_cost);
+
+    if (document.getElementById('invTotalCount')) document.getElementById('invTotalCount').textContent = `${inventory.length} أصناف`;
+    document.getElementById('invTotalCost').textContent = formatSYP(totalCost);
+    setTabBadgeCount('tabInvBadge', inventory.length);
+
+    if (!inventory.length) {
+      showEmptyState(grid, 'لا توجد أصناف مخزون بعد', 'ستظهر الأصناف وكمياتها هنا عند توفرها.');
+      return;
+    }
+
+    inventory.forEach(item => {
+      const isNegative = item.qty < 0;
+      const card = document.createElement('div');
+      card.className = 'cashbox-card';
+      card.innerHTML = `
+        <div class="card-top">
+          <div class="box-name">⛽ ${item.name}</div>
+          <span class="badge ${isNegative ? 'badge-unpaid' : 'badge-paid'}">${isNegative ? 'عجز / سالب' : 'متوفر'}</span>
+        </div>
+        <div class="balances-box">
+          <div class="balance-row">
+            <span class="balance-label">الكمية المملوكة</span>
+            <span class="amount-val ${isNegative ? 'amount-debt' : 'val-usd'}">${item.qty.toLocaleString('en-US')} لتر</span>
+          </div>
+          <div class="balance-row">
+            <span class="balance-label">متوسط التكلفة</span>
+            <span class="amount-val amount-zero">${formatSYP(item.avg_cost)}</span>
+          </div>
+          <div class="balance-row">
+            <span class="balance-label">إجمالي التكلفة</span>
+            <span class="amount-val val-syp">${formatSYP(item.total_cost)}</span>
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  function renderSuppliers() {
+    const grid = document.getElementById('suppliersCardsGrid');
+    grid.innerHTML = '';
+
+    let totalSyp = 0;
+    suppliers.forEach(s => totalSyp += s.balance);
+
+    if (document.getElementById('supTotalCount')) document.getElementById('supTotalCount').textContent = `${suppliers.length} مورد`;
+    document.getElementById('supTotalSyp').textContent = formatSYP(totalSyp);
+    setTabBadgeCount('tabSupBadge', suppliers.length);
+
+    const filtered = suppliers;
+    if (!filtered.length) {
+      showEmptyState(grid, 'لا توجد بيانات موردين بعد', 'ستظهر حسابات الموردين وأرصدتهم هنا عند توفرها.');
+      return;
+    }
+
+    filtered.forEach(s => {
+      let badgeClass = 'badge-paid';
+      if (s.status.includes('زائدة') || s.balance < 0) badgeClass = 'badge-credit';
+      else if (s.status.includes('غير')) badgeClass = 'badge-unpaid';
+
+      const card = document.createElement('div');
+      card.className = 'customer-card';
+      card.innerHTML = `
+        <div class="card-top">
+          <div class="cust-name">🚚 ${s.name}</div>
+          <span class="badge ${badgeClass}">${s.status || 'حساب مورد'}</span>
+        </div>
+        <div class="balances-box">
+          <div class="balance-row">
+            <span class="balance-label">الرصيد الحالي</span>
+            <span class="amount-val ${s.balance > 0 ? 'amount-debt' : (s.balance < 0 ? 'amount-credit' : 'amount-zero')}">${formatSYP(s.balance)}</span>
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  function renderAll() {
+    renderCards();
+    renderCashboxes();
+    renderDebts();
+    renderInventory();
+    renderSuppliers();
+  }
+
+  function generateWhatsAppMessage(c) {
+    const today = new Date().toISOString().split('T')[0];
+    let lines = [
+      'السلام عليكم ورحمة الله وبركاته،',
+      '',
+      'تحية طيبة ',
+      ` *${c.name}* `,
+      ' الحساب الحالي',
+      `حتى تاريخ *${today}*:`,
+      ''
+    ];
+
+    if (c.usd !== 0) {
+      lines.push(`💵  ${formatUSD(c.usd)}`);
+    }
+
+    if (c.syp !== 0) {
+      lines.push(`🇸🇾   ${formatSYP(c.syp)}`);
+    }
+
+    if (c.usd === 0 && c.syp === 0) {
+      lines.push('✅ *حسابكم مسدد بالكامل (0)*');
+    }
+
+    lines.push(
+      '',
+      'يرجى مراجعة الأرصدة وتأكيد المطابقة، ',
+      'ولكم جزيل الشكر.🌹'
+    );
+    return lines.join('\n');
+  }
+
+  function openWaModal(index) {
+    activeWaCustomerIndex = index;
+    const c = customers[index];
+    document.getElementById('waCustName').textContent = c.name;
+    document.getElementById('waPhoneInput').value = '';
+    document.getElementById('waMessageText').value = generateWhatsAppMessage(c);
+    document.getElementById('waModal').classList.add('open');
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
+  }
+
+  function copyMessage() {
+    const text = document.getElementById('waMessageText').value;
+    navigator.clipboard.writeText(text);
+    showToast('✅ تم نسخ نص المطابقة إلى الحافظة');
+  }
+
+  function confirmSendWhatsApp() {
+    const c = customers[activeWaCustomerIndex];
+    let phone = document.getElementById('waPhoneInput').value.replace(/[^0-9]/g, '');
+    const msg = encodeURIComponent(document.getElementById('waMessageText').value);
+    const today = new Date().toISOString().split('T')[0];
+
+    c.last_sync = today;
+    saveToStorage();
+    renderCards();
+    closeModal('waModal');
+    pushSyncDateToSheet(c.name, today);
+
+    const waUrl = phone
+      ? `https://wa.me/${phone}?text=${msg}`
+      : `https://api.whatsapp.com/send?text=${msg}`;
+
+    window.open(waUrl, '_blank');
+    showToast('✅ تم فتح واتساب وتحديث تاريخ المطابقة');
+  }
+
+  renderAll();
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+
+  if (sessionPin && (DEFAULT_WEB_APP_URL || webAppUrl)) {
+    syncFromWebApp(false);
+  }
+</script>
+
+  <nav class="tabs-bar" aria-label="التنقل الرئيسي">
+    <div class="tabs-bar-inner">
+      <button class="tab-btn active" id="tabCustomersBtn" onclick="switchTab('customers')" title="الزبائن" aria-label="الزبائن">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"></circle><path d="M3 20v-1.5A5.5 5.5 0 0 1 8.5 13h1a5.5 5.5 0 0 1 5.5 5.5V20"></path><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M17 13.2a5.5 5.5 0 0 1 4 5.3V20"></path></svg>
+        <span class="tab-label">الزبائن</span>
+        <span id="tabCustBadge" class="badge badge-curr" hidden>0</span>
+      </button>
+      <button class="tab-btn" id="tabBoxesBtn" onclick="switchTab('boxes')" title="الصناديق" aria-label="الصناديق">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"></rect><path d="M3 10h18M16 14h2"></path><path d="M7 6V4h10v2"></path></svg>
+        <span class="tab-label">الصناديق</span>
+        <span id="tabBoxesBadge" class="badge badge-curr" hidden>0</span>
+      </button>
+      <button class="tab-btn" id="tabDebtsBtn" onclick="switchTab('debts')" title="الديون" aria-label="الديون">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.5h9l4 4V20a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2Z"></path><path d="M14 3.5V8h5M8 12h8M8 16h8"></path></svg>
+        <span class="tab-label">الديون</span>
+        <span id="tabDebtsBadge" class="badge badge-curr" hidden>0</span>
+      </button>
+      <button class="tab-btn" id="tabInventoryBtn" onclick="switchTab('inventory')" title="المخزون" aria-label="المخزون">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M3 21h14M7 7h6v5H7zM16 8h2l2 2v6a2 2 0 0 1-4 0v-4"></path></svg>
+        <span class="tab-label">المخزون</span>
+        <span id="tabInvBadge" class="badge badge-curr" hidden>0</span>
+      </button>
+      <button class="tab-btn" id="tabSuppliersBtn" onclick="switchTab('suppliers')" title="الموردون" aria-label="الموردون">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h11v12H3zM14 10h4l3 3v5h-7z"></path><circle cx="7.5" cy="18" r="2"></circle><circle cx="18" cy="18" r="2"></circle><path d="M17 10v3h4"></path></svg>
+        <span class="tab-label">الموردون</span>
+        <span id="tabSupBadge" class="badge badge-curr" hidden>0</span>
+      </button>
+    </div>
+  </nav>
+</body>
+</html>
