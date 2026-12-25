@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1e3a8a">
+  <title>إدارة الورديات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #f3f6fa;
+      --card-bg: #ffffff;
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --warning: #d97706;
+      --font-ui: 'Cairo', 'Tajawal', 'Noto Kufi Arabic', Arial, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body, button, input, textarea, select { font-family: var(--font-ui); }
+    body { background: var(--bg-color); color: var(--text-main); font-size: 15px; }
+    h1 { margin: 0; font-size: 1.3rem; font-weight: 800; line-height: 1.35; }
+    h2 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #f1f5f9;
+      color: #0f172a;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+    .head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin: 0 auto 16px;
+      padding: 14px 20px;
+      max-width: 1240px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0f172a 0%, var(--primary) 100%);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,.1);
+    }
+    .rate-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: rgba(255,255,255,.12);
+      font-size: .85rem;
+    }
+    .rate-box label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #fff;
+      font-weight: 700;
+    }
+    .rate-box input {
+      width: 82px;
+      min-height: 34px;
+      padding: 5px 7px;
+      border: 0;
+      border-radius: 6px;
+      direction: ltr;
+      font-weight: 700;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      max-width: 1240px;
+      margin: 0 auto 14px;
+      overflow-x: auto;
+      padding: 2px;
+    }
+    .tabs button { white-space: nowrap; flex: 0 0 auto; }
+    .container { max-width: 1240px; margin: 0 auto; }
+    .panel { display:none; }
+    .panel.active { display:block; }
+    .card {
+      min-width: 0;
+      padding: 18px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--card-bg);
+      box-shadow: 0 3px 12px rgba(15,23,42,.045);
+    }
+    .row { display:flex; flex-wrap:wrap; gap:12px; }
+    .field { flex:1 1 145px; min-width:0; }
+    label { display:block; color:var(--text-muted); font-size:.85rem; font-weight:700; margin-bottom:5px; }
+    input, select, textarea {
+      width:100%;
+      min-height:42px;
+      padding:9px 12px;
+      border:1px solid var(--border);
+      border-radius:8px;
+      background:#fff;
+      color:var(--text-main);
+      font-size:.92rem;
+      text-align:center;
+      outline:none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color:var(--primary-light);
+      box-shadow:0 0 0 3px rgba(59,130,246,.15);
+    }
+    input[inputmode=decimal] { direction:ltr; }
+    .btn {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:6px;
+      padding:9px 16px;
+      border:0;
+      border-radius:8px;
+      background:var(--primary);
+      color:white;
+      font-size:.9rem;
+      font-weight:700;
+      cursor:pointer;
+      transition:all .2s;
+    }
+    .btn:hover { background:#172554; }
+    .btn.accent { background:var(--warning); }
+    .btn.danger { background:var(--danger); padding:6px 10px; }
+    .btn.light {
+      background:#f1f5f9;
+      color:#334155;
+      border:1px solid #cbd5e1;
+    }
+    .btn.light:hover { background:#e2e8f0; }
+    .btn:disabled { opacity:.6; cursor:wait; }
+    .actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    table { width:100%; border-collapse:collapse; font-size:.88rem; margin-top:8px; }
+    th, td { padding:8px; border:1px solid var(--border); text-align:center; }
+    th { background:#f8fafc; color:var(--primary); font-weight:700; }
+    .table-wrap { overflow:auto; }
+    .meter-hint, .notice {
+      padding:10px 12px;
+      margin-bottom:10px;
+      border:1px solid #bbf7d0;
+      border-radius:8px;
+      background:var(--success-bg);
+      color:#166534;
+      font-size:.84rem;
+    }
+    .summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+    .summary div {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:8px;
+      padding:12px;
+      border:1px solid #eef2f7;
+      border-inline-start:4px solid var(--primary-light);
+      border-radius:10px;
+      background:#f8fafc;
+      font-weight:700;
+    }
+    .summary .highlight { border-inline-start-color:var(--warning); background:#fffbeb; }
+    .summary strong { color:var(--primary); direction:ltr; font-variant-numeric:tabular-nums; }
+    .empty { color:var(--text-muted); text-align:center; padding:20px; }
+    .lock { display:none; margin:20px auto; max-width:600px; padding:14px; border-radius:10px; background:var(--danger-bg); color:var(--danger); text-align:center; }
+    #sheetUrl { direction:ltr; text-align:left; }
+    @media(max-width:767px) {
+      .head { align-items:stretch; flex-direction:column; padding:14px 12px; }
+      .rate-box { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:100%; }
+      .rate-box label { align-items:stretch; flex-direction:column; gap:4px; font-size:.78rem; }
+      .rate-box input { width:100%; }
+      .tabs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); overflow:visible; }
+      .tabs button { width:100%; white-space:normal; }
+      .card { padding:15px; }
+      .table-wrap { margin-inline:-4px; }
+      th, td { padding:7px 5px; }
+      .btn { min-height:42px; }
+    }
+    @media print {
+      body { background:#fff; padding:0; }
+      .head, .tabs, .no-print, .panel:not(.active) { display:none!important; }
+      .card { box-shadow:none; break-inside:avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="lock" id="loginNotice">يرجى تسجيل الدخول إلى التطبيق الرئيسي لعرض بيانات الورديات.</div>
+  <main id="shiftApp" hidden>
+    <div class="head">
+      <h1>⛽ إدارة الورديات وتسليم الحساب</h1>
+      <div class="rate-box">
+        <label>سعر الدولار ($)<input id="rateUSD" type="text" inputmode="decimal" value="158"></label>
+            <label>سعر التركي (₺)<input id="rateTRY" type="text" inputmode="decimal" value="3"></label>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="أقسام الورديات">
+      <button class="btn" type="button" data-panel="entry">تسليم وردية</button>
+      <button class="btn light" type="button" data-panel="history">سجل الورديات</button>
+      <button class="btn light" type="button" data-panel="workers">إدارة العمال</button>
+      <button class="btn light" type="button" data-panel="settings">إعدادات الربط</button>
+    </nav>
+    <div class="container">
+      <section class="panel active" id="panel-entry">
+        <div class="card">
+          <div class="actions" style="justify-content:space-between">
+            <h2>بيانات الوردية</h2>
+            <button type="button" class="btn light" id="newShiftBtn">وردية جديدة من آخر عدادات النهاية</button>
+          </div>
+          <div class="row">
+            <div class="field"><label for="shiftDate">التاريخ</label><input id="shiftDate" type="date"></div>
+            <div class="field"><label for="shiftPeriod">الفترة</label><select id="shiftPeriod"><option>نهارية</option><option>ليلية</option></select></div>
+            <div class="field"><label for="shiftWorker">العامل</label><select id="shiftWorker"></select></div>
+            <div class="field"><label for="shiftFuel">نوع المادة</label><select id="shiftFuel"><option>بنزين</option><option>مازوت</option><option>مازوت تدفئة</option></select></div>
+            <div class="field"><label for="shiftPrice">سعر اللتر (ل.س)</label><input id="shiftPrice" type="text" inputmode="decimal" value="185"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="actions" style="justify-content:space-between"><h2>قراءات العدادات (لترات)</h2><button class="btn" type="button" id="addMeter">+ إضافة عداد</button></div>
+          <div class="meter-hint" id="meterHint">تبدأ العدادات من آخر قراءة نهاية محفوظة لنوع المادة.</div>
+          <div class="table-wrap"><table><thead><tr><th>عداد بداية</th><th>عداد نهاية</th><th>اللترات</th><th class="no-print">حذف</th></tr></thead><tbody id="meters"></tbody></table></div>
+        </div>
+        <div class="card">
+          <div class="actions" style="justify-content:space-between"><h2>مبيعات الدين (آجل)</h2><button class="btn" type="button" id="addDebt">+ إضافة دين</button></div>
+          <div class="table-wrap"><table><thead><tr><th>الزبون</th><th>الكمية (لتر)</th><th>ملاحظة</th><th class="no-print">حذف</th></tr></thead><tbody id="debts"></tbody></table></div>
+        </div>
+        <div class="card">
+          <h2>المقبوضات والتحويلات</h2>
+          <div class="table-wrap"><table><thead><tr><th>البند</th><th>المبلغ بعملته</th><th>المعادل السوري</th></tr></thead><tbody>
+            <tr><td>نقدي - ليرة سورية</td><td><input data-cash="cashSYP" type="text" inputmode="decimal" value="0"></td><td id="cashSYPVal">0</td></tr>
+            <tr><td>نقدي - دولار</td><td><input data-cash="cashUSD" type="text" inputmode="decimal" value="0"></td><td id="cashUSDVal">0</td></tr>
+            <tr><td>نقدي - ليرة تركية</td><td><input data-cash="cashTRY" type="text" inputmode="decimal" value="0"></td><td id="cashTRYVal">0</td></tr>
+            <tr><td>شام كاش - ليرة سورية</td><td><input data-cash="shamSYP" type="text" inputmode="decimal" value="0"></td><td id="shamSYPVal">0</td></tr>
+            <tr><td>شام كاش - دولار</td><td><input data-cash="shamUSD" type="text" inputmode="decimal" value="0"></td><td id="shamUSDVal">0</td></tr>
+          </tbody></table></div>
+        </div>
+        <div class="card">
+          <div class="actions" style="justify-content:space-between"><h2>المدفوعات (ل.س)</h2><button class="btn" type="button" id="addPayment">+ إضافة دفعة</button></div>
+          <div class="table-wrap"><table><thead><tr><th>المبلغ</th><th>البيان</th><th class="no-print">حذف</th></tr></thead><tbody id="payments"></tbody></table></div>
+        </div>
+        <div class="card">
+          <h2>الخلاصة</h2>
+          <div class="summary">
+            <div><span>لترات العدادات</span><strong id="sumLiters">0</strong></div>
+            <div><span>لترات الدين</span><strong id="sumDebt">0</strong></div>
+            <div><span>صافي المبيع النقدي</span><strong id="sumNet">0</strong></div>
+            <div class="highlight"><span>المبلغ المستحق</span><strong id="sumExpected">0 ل.س</strong></div>
+            <div><span>إجمالي المقبوضات</span><strong id="sumCollected">0 ل.س</strong></div>
+            <div><span>الفرق (زيادة / نقص)</span><strong id="sumDiff">0 ل.س</strong></div>
+          </div>
+        </div>
+        <div class="card no-print">
+          <div class="actions">
+            <button class="btn" id="saveShift" type="button">حفظ الوردية</button>
+            <button class="btn light" id="shareCurrent" type="button">مشاركة ملخص واتساب</button>
+          </div>
+          <p id="saveNotice" class="notice" hidden></p>
+        </div>
+      </section>
+      <section class="panel" id="panel-history">
+        <div class="card">
+          <div class="actions" style="justify-content:space-between"><h2>سجل الورديات</h2><div class="actions"><button class="btn" id="refreshSheet" type="button">تحديث من Google Sheets</button><button class="btn light" type="button" onclick="window.print()">طباعة</button></div></div>
+          <p class="notice" id="historyNotice">الورديات المسجلة محليًا تظهر هنا.</p>
+          <div class="row" style="margin-bottom:8px">
+            <div class="field"><label for="filterDate">التاريخ</label><input id="filterDate" type="date"></div>
+            <div class="field"><label for="filterPeriod">الفترة</label><select id="filterPeriod"><option value="">كل الفترات</option><option>نهارية</option><option>ليلية</option></select></div>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>التاريخ</th><th>الفترة</th><th>العامل</th><th>المادة</th><th>المستحق</th><th>الفرق</th><th class="no-print">إجراء</th></tr></thead><tbody id="historyRows"></tbody></table></div>
+        </div>
+        <div class="card" id="reviewCard" hidden>
+          <h2>تفاصيل الوردية</h2>
+          <pre id="reviewText" style="white-space:pre-wrap; font:inherit; line-height:1.7"></pre>
+          <div class="actions no-print"><button class="btn light" id="shareReviewed" type="button">مشاركة واتساب</button><button class="btn light" type="button" onclick="window.print()">طباعة التقرير</button></div>
+        </div>
+      </section>
+      <section class="panel" id="panel-workers">
+        <div class="card">
+          <h2>إدارة العمال</h2>
+          <div class="row"><div class="field"><label for="newWorker">اسم العامل</label><input id="newWorker" type="text"></div><div class="field" style="align-self:end"><button class="btn" id="addWorker" type="button">إضافة عامل</button></div></div>
+          <div class="table-wrap"><table><thead><tr><th>اسم العامل</th><th>إجراء</th></tr></thead><tbody id="workerRows"></tbody></table></div>
+        </div>
+      </section>
+      <section class="panel" id="panel-settings">
+        <div class="card">
+          <h2>ربط Google Sheets</h2>
+          <p style="color:var(--muted);line-height:1.6">أدخل رابط Web App الخاص بسجل الورديات. يجب أن يدعم الإجراءان <code>saveShift</code> عند POST و<code>getShifts</code> عند GET.</p>
+          <div class="row"><div class="field" style="flex:3"><label for="sheetUrl">رابط Web App</label><input id="sheetUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec"></div><div class="field" style="align-self:end"><button class="btn" id="saveSheetUrl" type="button">حفظ الرابط</button></div><div class="field" style="align-self:end"><button class="btn light" id="testSheet" type="button">اختبار الاتصال</button></div></div>
+          <p class="notice" id="sheetNotice" hidden></p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <datalist id="customerOptions"></datalist>
+  <script>
+    (() => {
+      'use strict';
+      const SHIFT_KEY = 'kazia_shifts_v1';
+      const WORKER_KEY = 'kazia_shift_workers_v1';
+      const SHEET_KEY = 'kazia_shift_sheet_url_v1';
+      const DEFAULT_WORKERS = ['محمد حيدر', 'ايمن', 'محمد سفراني', 'ابو عبدو', 'زهير', 'ابو عبدو القاسم'];
+      const $ = (id) => document.getElementById(id);
+      const number = (value) => {
+        let normalized = String(value ?? '')
+          .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+          .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+          .replace(/[٬\s]/g, '');
+        if (!normalized.includes('.') && (normalized.match(/,/g) || []).length === 1) {
+          const [whole, fraction] = normalized.split(',');
+          normalized = fraction.length <= 2 ? `${whole}.${fraction}` : `${whole}${fraction}`;
+        } else {
+          normalized = normalized.replace(/,/g, '');
+        }
+        normalized = normalized.replace(/٫/g, '.');
+        if (!/^-?(?:\d+(?:\.\d*)?|\.\d+)$/.test(normalized)) return 0;
+        const parsed = Number(normalized);
+        return Number.isFinite(parsed) ? parsed : 0;
+      };
+      const fmt = (value) => number(value).toLocaleString('en-US', { maximumFractionDigits: 2 });
+      const localToday = () => {
+        const now = new Date();
+        return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      };
+      const readList = (key, fallback = []) => {
+        try {
+          const value = JSON.parse(localStorage.getItem(key) || 'null');
+          return Array.isArray(value) ? value : fallback;
+        } catch {
+          return fallback;
+        }
+      };
+      let shifts = readList(SHIFT_KEY);
+      let workers = readList(WORKER_KEY, DEFAULT_WORKERS);
+      if (!workers.length) workers = [...DEFAULT_WORKERS];
+      let customers = [];
+      let sheetUrl = localStorage.getItem(SHEET_KEY) || '';
+      let reviewedShift = null;
+      let lastCalculation = null;
+
+      function isLoggedIn() {
+        return Boolean(localStorage.getItem('kaziya_session_pin'));
+      }
+
+      function setAccess() {
+        const allowed = isLoggedIn();
+        $('shiftApp').hidden = !allowed;
+        $('loginNotice').style.display = allowed ? 'none' : 'block';
+        if (allowed) refreshCustomers();
+      }
+
+      function refreshCustomers() {
+        try {
+          const records = JSON.parse(localStorage.getItem('kaziya_cards_v13') || '[]');
+          customers = Array.isArray(records) ? records.map(item => String(item.name || '').trim()).filter(Boolean) : [];
+        } catch {
+          customers = [];
+        }
+        const list = $('customerOptions');
+        list.replaceChildren();
+        customers.forEach(name => {
+          const option = document.createElement('option');
+          option.value = name;
+          list.append(option);
+        });
+      }
+
+      function saveLocal() {
+        localStorage.setItem(SHIFT_KEY, JSON.stringify(shifts));
+        renderHistory();
+      }
+
+      function activatePanel(name) {
+        document.querySelectorAll('.panel').forEach(panel => panel.classList.toggle('active', panel.id === `panel-${name}`));
+        document.querySelectorAll('.tabs button').forEach(button => {
+          const active = button.dataset.panel === name;
+          button.classList.toggle('light', !active);
+        });
+        if (name === 'history') renderHistory();
+        if (name === 'workers') renderWorkers();
+      }
+
+      function appendRow(tbodyId, columns, classes = []) {
+        const tr = document.createElement('tr');
+        columns.forEach((column, i) => {
+          const td = document.createElement('td');
+          const input = document.createElement('input');
+          input.type = column.type === 'number' ? 'text' : (column.type || 'text');
+          input.placeholder = column.placeholder || '';
+          input.value = column.value ?? '';
+          if (column.min !== undefined) input.min = String(column.min);
+          if (column.step) input.step = column.step;
+          if (column.list) input.setAttribute('list', column.list);
+          if (column.className) input.className = column.className;
+          if (column.type === 'number') input.inputMode = 'decimal';
+          td.append(input);
+          tr.append(td);
+          if (column.className) classes.push(column.className);
+        });
+        const action = document.createElement('td');
+        action.className = 'no-print';
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'btn danger';
+        remove.textContent = 'حذف';
+        remove.addEventListener('click', () => { tr.remove(); recalculate(); });
+        action.append(remove);
+        tr.append(action);
+        $(tbodyId).append(tr);
+        tr.querySelectorAll('input').forEach(input => input.addEventListener('input', recalculate));
+        return tr;
+      }
+
+      function meterRows() {
+        return Array.from($('meters').rows).map(row => {
+          const inputs = row.querySelectorAll('input');
+          const start = number(inputs[0].value);
+          const end = number(inputs[1].value);
+          return { start, end, liters: Math.max(0, end - start) };
+        });
+      }
+
+      function debtRows() {
+        return Array.from($('debts').rows).map(row => {
+          const inputs = row.querySelectorAll('input');
+          return { customer: inputs[0].value.trim(), qty: number(inputs[1].value), note: inputs[2].value.trim() };
+        }).filter(item => item.customer || item.qty || item.note);
+      }
+
+      function paymentRows() {
+        return Array.from($('payments').rows).map(row => {
+          const inputs = row.querySelectorAll('input');
+          return { amount: number(inputs[0].value), desc: inputs[1].value.trim() };
+        }).filter(item => item.amount || item.desc);
+      }
+
+      function recalculate() {
+        const meters = meterRows();
+        const debtsList = debtRows();
+        const payments = paymentRows();
+        const totalLiters = meters.reduce((sum, item) => sum + item.liters, 0);
+        const debtLiters = debtsList.reduce((sum, item) => sum + item.qty, 0);
+        const netLiters = Math.max(0, totalLiters - debtLiters);
+        const expected = netLiters * number($('shiftPrice').value);
+        const rateUSD = number($('rateUSD').value) || 1;
+        const rateTRY = number($('rateTRY').value) || 1;
+        const cash = {};
+        document.querySelectorAll('[data-cash]').forEach(input => cash[input.dataset.cash] = number(input.value));
+        const collected = cash.cashSYP + cash.cashUSD * rateUSD + cash.cashTRY * rateTRY + cash.shamSYP + cash.shamUSD * rateUSD + payments.reduce((sum, p) => sum + p.amount, 0);
+        const diff = collected - expected;
+        Array.from($('meters').rows).forEach((row, index) => {
+          const output = row.querySelector('.meter-liters');
+          if (output) output.textContent = fmt(meters[index]?.liters || 0);
+        });
+        $('sumLiters').textContent = `${fmt(totalLiters)} لتر`;
+        $('sumDebt').textContent = `${fmt(debtLiters)} لتر`;
+        $('sumNet').textContent = `${fmt(netLiters)} لتر`;
+        $('sumExpected').textContent = `${fmt(expected)} ل.س`;
+        $('sumCollected').textContent = `${fmt(collected)} ل.س`;
+        $('sumDiff').textContent = `${diff > 0 ? '+' : ''}${fmt(diff)} ل.س`;
+        const conversion = { cashSYP: 1, cashUSD: rateUSD, cashTRY: rateTRY, shamSYP: 1, shamUSD: rateUSD };
+        Object.entries(conversion).forEach(([key, rate]) => {
+          const output = $(`${key}Val`);
+          if (output) output.textContent = fmt(cash[key] * rate);
+        });
+        lastCalculation = { totalLiters, debtLiters, netLiters, expected, collected, diff };
+        return lastCalculation;
+      }
+
+      function lastMetersForFuel(fuel) {
+        const last = shifts.find(shift => shift.fuel === fuel && Array.isArray(shift.meters) && shift.meters.length);
+        if (last) return { rows: last.meters.map(meter => ({ start: number(meter.end), end: '' })), source: `بداية العدادات من وردية ${last.date} (${last.period || 'نهارية'}).` };
+        return { rows: [{ start: '', end: '' }], source: 'لا توجد قراءة سابقة محفوظة لهذا النوع؛ أدخل قراءة البداية يدويًا.' };
+      }
+
+      function loadMeters() {
+        const info = lastMetersForFuel($('shiftFuel').value);
+        $('meters').replaceChildren();
+        info.rows.forEach(item => addMeterRow(item.start, item.end));
+        $('meterHint').textContent = info.source;
+        recalculate();
+      }
+
+      function addMeterRow(start = '', end = '') {
+        const row = document.createElement('tr');
+        [start, end].forEach(value => {
+          const cell = document.createElement('td');
+          const input = document.createElement('input');
+          input.type = 'text';
+          input.inputMode = 'decimal';
+          input.value = value;
+          input.addEventListener('input', recalculate);
+          cell.append(input);
+          row.append(cell);
+        });
+        const litersCell = document.createElement('td');
+        litersCell.className = 'meter-liters';
+        litersCell.textContent = '0';
+        row.append(litersCell);
+        const actionCell = document.createElement('td');
+        actionCell.className = 'no-print';
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'btn danger';
+        remove.textContent = 'حذف';
+        remove.addEventListener('click', () => { row.remove(); recalculate(); });
+        actionCell.append(remove);
+        row.append(actionCell);
+        $('meters').append(row);
+        recalculate();
+      }
+
+      function createShiftRecord() {
+        const calc = recalculate();
+        const meters = meterRows();
+        const invalidMeter = meters.some(item => item.end < item.start);
+        if (invalidMeter) throw new Error('قراءة نهاية العداد يجب أن تكون أكبر من أو تساوي قراءة البداية.');
+        const debtsList = debtRows().filter(item => item.qty > 0).map(item => ({ ...item, customer: item.customer || 'غير محدد' }));
+        const payments = paymentRows();
+        const cash = {};
+        document.querySelectorAll('[data-cash]').forEach(input => cash[input.dataset.cash] = number(input.value));
+        const paymentsSYP = payments.reduce((sum, item) => sum + item.amount, 0);
+        return {
+          id: `local_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+          date: $('shiftDate').value,
+          period: $('shiftPeriod').value,
+          worker: $('shiftWorker').value,
+          fuel: $('shiftFuel').value,
+          price: number($('shiftPrice').value),
+          rateUSD: number($('rateUSD').value) || 1,
+          rateTRY: number($('rateTRY').value) || 1,
+          ...calc,
+          ...cash,
+          paymentsSYP,
+          payments,
+          meters,
+          debts: debtsList,
+          savedAt: new Date().toISOString(),
+          synced: false
+        };
+      }
+
+      function recordText(shift) {
+        const lines = [
+          `تقرير وردية ${shift.period} - ${shift.date}`,
+          `العامل: ${shift.worker || 'غير محدد'} | المادة: ${shift.fuel}`,
+          `سعر اللتر: ${fmt(shift.price)} ل.س`,
+          `العدادات: ${fmt(shift.totalLiters)} لتر | الدين: ${fmt(shift.debtLiters)} لتر | الصافي: ${fmt(shift.netLiters)} لتر`,
+          `المستحق: ${fmt(shift.expected)} ل.س`,
+          `المقبوضات: ${fmt(shift.collected)} ل.س | الفرق: ${shift.diff > 0 ? '+' : ''}${fmt(shift.diff)} ل.س`
+        ];
+        if (shift.debts?.length) lines.push('', 'الديون:', ...shift.debts.map(item => `- ${item.customer}: ${fmt(item.qty)} لتر${item.note ? ` (${item.note})` : ''}`));
+        if (shift.payments?.length) lines.push('', 'المدفوعات:', ...shift.payments.map(item => `- ${fmt(item.amount)} ل.س: ${item.desc || 'بدون بيان'}`));
+        return lines.join('\n');
+      }
+
+      function shareText(shift) {
+        window.open(`https://wa.me/?text=${encodeURIComponent(recordText(shift))}`, '_blank', 'noopener');
+      }
+
+      async function saveToSheet(shift) {
+        if (!sheetUrl) return false;
+        const response = await fetch(sheetUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'saveShift', shift, debts: shift.debts })
+        });
+        if (!response.ok) throw new Error(`تعذر حفظ الوردية في Google Sheets (HTTP ${response.status}).`);
+        const data = await response.json();
+        if (data.status !== 'success') throw new Error(data.message || 'لم يؤكد Google Sheets حفظ الوردية.');
+        return true;
+      }
+
+      function renderHistory() {
+        if (!$('historyRows')) return;
+        const dateFilter = $('filterDate').value;
+        const periodFilter = $('filterPeriod').value;
+        const list = shifts.filter(item => (!dateFilter || item.date === dateFilter) && (!periodFilter || item.period === periodFilter));
+        const tbody = $('historyRows');
+        tbody.replaceChildren();
+        if (!list.length) {
+          const row = document.createElement('tr');
+          const cell = document.createElement('td');
+          cell.colSpan = 7;
+          cell.className = 'empty';
+          cell.textContent = 'لا توجد ورديات مطابقة.';
+          row.append(cell);
+          tbody.append(row);
+          return;
+        }
+        list.forEach(shift => {
+          const row = document.createElement('tr');
+          [shift.date || '', shift.period || '', shift.worker || '', shift.fuel || '', `${fmt(shift.expected)} ل.س`, `${shift.diff > 0 ? '+' : ''}${fmt(shift.diff)} ل.س`].forEach(value => {
+            const cell = document.createElement('td');
+            cell.textContent = value;
+            row.append(cell);
+          });
+          const actionCell = document.createElement('td');
+          actionCell.className = 'no-print';
+          const view = document.createElement('button');
+          view.type = 'button'; view.className = 'btn light'; view.textContent = 'عرض';
+          view.addEventListener('click', () => showReview(shift));
+          actionCell.append(view);
+          if (!shift.synced) {
+            const remove = document.createElement('button');
+            remove.type = 'button'; remove.className = 'btn danger'; remove.textContent = 'حذف';
+            remove.addEventListener('click', () => {
+              if (!window.confirm('هل تريد حذف هذه الوردية من السجل المحلي؟')) return;
+              shifts = shifts.filter(item => item.id !== shift.id);
+              saveLocal();
+              $('reviewCard').hidden = true;
+            });
+            actionCell.append(remove);
+          }
+          row.append(actionCell);
+          tbody.append(row);
+        });
+      }
+
+      function showReview(shift) {
+        reviewedShift = shift;
+        $('reviewText').textContent = recordText(shift);
+        $('reviewCard').hidden = false;
+      }
+
+      function renderWorkers() {
+        const select = $('shiftWorker');
+        const selected = select.value;
+        select.replaceChildren();
+        workers.forEach(worker => {
+          const option = document.createElement('option');
+          option.value = worker;
+          option.textContent = worker;
+          select.append(option);
+        });
+        if (workers.includes(selected)) select.value = selected;
+        const tbody = $('workerRows');
+        tbody.replaceChildren();
+        workers.forEach((worker, index) => {
+          const row = document.createElement('tr');
+          const name = document.createElement('td'); name.textContent = worker;
+          const action = document.createElement('td');
+          const remove = document.createElement('button');
+          remove.type = 'button'; remove.className = 'btn danger'; remove.textContent = 'حذف';
+          remove.addEventListener('click', () => {
+            workers.splice(index, 1);
+            localStorage.setItem(WORKER_KEY, JSON.stringify(workers));
+            renderWorkers();
+          });
+          action.append(remove); row.append(name, action); tbody.append(row);
+        });
+      }
+
+      async function fetchFromSheet() {
+        if (!sheetUrl) { $('historyNotice').textContent = 'أدخل رابط Google Sheets من إعدادات الربط أولاً.'; return; }
+        $('refreshSheet').disabled = true;
+        $('historyNotice').textContent = 'جاري جلب الورديات...';
+        try {
+          const separator = sheetUrl.includes('?') ? '&' : '?';
+          const response = await fetch(`${sheetUrl}${separator}action=getShifts`);
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const data = await response.json();
+          if (data.status !== 'success' || !Array.isArray(data.shifts)) throw new Error(data.message || 'استجابة غير متوقعة من Google Sheets.');
+          const localIds = new Set(shifts.map(item => `${item.date}|${item.period}|${item.worker}|${item.fuel}`));
+          const remote = data.shifts.filter(item => !localIds.has(`${item.date}|${item.period}|${item.worker}|${item.fuel}`)).map(item => ({ ...item, synced: true }));
+          shifts = [...shifts.filter(item => !item.synced), ...remote];
+          localStorage.setItem(SHIFT_KEY, JSON.stringify(shifts));
+          renderHistory();
+          $('historyNotice').textContent = `تم جلب ${remote.length} وردية من Google Sheets.`;
+        } catch (error) {
+          $('historyNotice').textContent = `تعذر جلب البيانات: ${error.message}`;
+        } finally {
+          $('refreshSheet').disabled = false;
+        }
+      }
+
+      document.querySelectorAll('.tabs button').forEach(button => button.addEventListener('click', () => activatePanel(button.dataset.panel)));
+      $('addMeter').addEventListener('click', () => addMeterRow());
+      $('addDebt').addEventListener('click', () => appendRow('debts', [
+        { placeholder:'اسم الزبون', list:'customerOptions' },
+        { type:'number', min:0, step:'any', placeholder:'لترات' },
+        { placeholder:'ملاحظة' }
+      ]));
+      $('addPayment').addEventListener('click', () => appendRow('payments', [
+        { type:'number', min:0, step:'any', placeholder:'المبلغ' },
+        { placeholder:'بيان الدفعة' }
+      ]));
+      $('shiftFuel').addEventListener('change', () => {
+        const prices = { 'بنزين': 185, 'مازوت': 150, 'مازوت تدفئة': 115 };
+        $('shiftPrice').value = prices[$('shiftFuel').value];
+        loadMeters();
+      });
+      document.querySelectorAll('#shiftDate,#shiftPeriod,#shiftWorker,#shiftPrice,#rateUSD,#rateTRY,[data-cash]').forEach(input => input.addEventListener('input', recalculate));
+      $('newShiftBtn').addEventListener('click', () => {
+        $('debts').replaceChildren();
+        $('payments').replaceChildren();
+        document.querySelectorAll('[data-cash]').forEach(input => input.value = '0');
+        $('shiftDate').value = localToday();
+        loadMeters();
+      });
+      $('saveShift').addEventListener('click', async () => {
+        const button = $('saveShift');
+        const notice = $('saveNotice');
+        try {
+          const record = createShiftRecord();
+          button.disabled = true;
+          button.textContent = 'جاري الحفظ...';
+          let synced = false;
+          if (sheetUrl) {
+            try { synced = await saveToSheet(record); }
+            catch (error) { notice.hidden = false; notice.textContent = `تم الحفظ محليًا، لكن المزامنة فشلت: ${error.message}`; }
+          }
+          record.synced = synced;
+          shifts.unshift(record);
+          saveLocal();
+          if (!notice.textContent.includes('فشلت')) {
+            notice.hidden = false;
+            notice.textContent = synced ? 'تم حفظ الوردية محليًا وفي Google Sheets.' : 'تم حفظ الوردية محليًا.';
+          }
+          loadMeters();
+        } catch (error) {
+          notice.hidden = false;
+          notice.textContent = error.message;
+        } finally {
+          button.disabled = false;
+          button.textContent = 'حفظ الوردية';
+        }
+      });
+      $('shareCurrent').addEventListener('click', () => {
+        try { shareText(createShiftRecord()); }
+        catch (error) { $('saveNotice').hidden = false; $('saveNotice').textContent = error.message; }
+      });
+      $('shareReviewed').addEventListener('click', () => { if (reviewedShift) shareText(reviewedShift); });
+      $('filterDate').addEventListener('change', renderHistory);
+      $('filterPeriod').addEventListener('change', renderHistory);
+      $('addWorker').addEventListener('click', () => {
+        const name = $('newWorker').value.trim();
+        if (!name || workers.includes(name)) return;
+        workers.push(name);
+        localStorage.setItem(WORKER_KEY, JSON.stringify(workers));
+        $('newWorker').value = '';
+        renderWorkers();
+      });
+      $('saveSheetUrl').addEventListener('click', () => {
+        const value = $('sheetUrl').value.trim();
+        if (value && !/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec(?:\?.*)?$/.test(value)) {
+          $('sheetNotice').hidden = false;
+          $('sheetNotice').textContent = 'الرابط يجب أن يكون رابط Web App منشورًا من Google Apps Script.';
+          return;
+        }
+        sheetUrl = value;
+        localStorage.setItem(SHEET_KEY, sheetUrl);
+        $('sheetNotice').hidden = false;
+        $('sheetNotice').textContent = 'تم حفظ رابط Google Sheets.';
+      });
+      $('testSheet').addEventListener('click', async () => {
+        const notice = $('sheetNotice');
+        try {
+          if (!sheetUrl) throw new Error('أدخل الرابط واحفظه أولاً.');
+          const response = await fetch(sheetUrl);
+          const data = await response.json();
+          if (!response.ok || !['ok', 'success'].includes(data.status)) throw new Error(data.message || 'تعذر التحقق من الاتصال.');
+          notice.textContent = 'تم الاتصال بنجاح.';
+        } catch (error) { notice.textContent = `فشل الاتصال: ${error.message}`; }
+        notice.hidden = false;
+      });
+      $('refreshSheet').addEventListener('click', fetchFromSheet);
+      window.addEventListener('storage', event => {
+        if (event.key === 'kaziya_session_pin') setAccess();
+        if (event.key === 'kaziya_cards_v13') refreshCustomers();
+        if (event.key === SHIFT_KEY) { shifts = readList(SHIFT_KEY); renderHistory(); }
+      });
+
+      $('shiftDate').value = localToday();
+      $('sheetUrl').value = sheetUrl;
+      renderWorkers();
+      loadMeters();
+      setAccess();
+    })();
+  </script>
+</body>
+</html>
